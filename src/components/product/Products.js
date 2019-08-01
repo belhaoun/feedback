@@ -1,7 +1,6 @@
 import React from 'react';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
 import List from '@material-ui/core/List';
+import Product from './Product';
 
 
 function generate(element) {
@@ -19,15 +18,11 @@ class Products extends React.Component {
     return (
       <List>
         {generate(
-          <ListItem>
-            <ListItemText
-              primary="Single-line item"
-              secondary={'Secondary text'}
-            />
-          </ListItem>,
+          <Product>
+          </Product>,
         )}
       </List>
-      
+
     );
   }
 }
