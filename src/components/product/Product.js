@@ -5,15 +5,22 @@ import './Product.css';
 
 class Product extends React.Component {
   state = { };
+
+  openProduct = () => {
+    const id = this.props.id;
+    const name = this.props.name;
+    console.log("id : " + id + " name : " + name);
+  }
   
   render() {
-    const secondary = this.props.secondary;
-    const primary = this.props.primary;
+    const id = this.props.id;
+    const description = this.props.description;
+    const name = this.props.name;
     return (
-      <ListItem className='product-item'>
+      <ListItem className='product-item' onClick={this.openProduct}>
         <ListItemText
-          primary={primary}
-          secondary={secondary}
+          primary={name}
+          secondary={description}
         />
       </ListItem>
     );
