@@ -1,14 +1,12 @@
 import React from 'react';
 import List from '@material-ui/core/List';
 import Product from './Product';
+import Button from '@material-ui/core/Button';
 
 
 class Products extends React.Component {
-  state = { };
-  
-  render() {
-    const productsHTML = [];
-    const productList = [
+  state = {
+    productList :  [
       { 
         id : '1111',
         name : 'Television',
@@ -18,17 +16,41 @@ class Products extends React.Component {
         id : '1112',
         name : 'Laptop',
         description : 'made in USA'
-
+    
       }
-    ];
-    for(let i = 0; i < productList.length; i++) {
-      const product = productList[i];
-      productsHTML.push( <Product id={product.id} name={product.name} description={product.description}/>);
+    ]
+  };
+
+  addProduct = () => {
+    const product = {
+      id : "0000",
+      name : "new Product",
+      description : "new"
+    };
+    this.setState(state => {
+      state.productList.push(product);
+      return {
+        productList : state.productList
+      }; 
+    });
+  }
+  
+  render() {
+    const productsHTML = [];
+    
+    for(let i = 0; i < this.state.productList.length; i++) {
+      const product = this.state.productList[i];
+      productsHTML.push( <Product key={product.id} id={product.id} name={product.name} description={product.description}/>);
     }
     return (
-      <List>
-       {productsHTML}
-      </List>
+      <div>
+        <List>
+        {productsHTML}
+        </List>
+        <Button variant="contained" color="primary" onClick={this.addProduct}>
+          Add Product
+        </Button>
+      </div>
 
     );
   }
