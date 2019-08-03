@@ -2,6 +2,9 @@ import React from 'react';
 import ListItem from '@material-ui/core/ListItem';
 import ListItemText from '@material-ui/core/ListItemText';
 import './Product.css';
+import DeleteIcon from '@material-ui/icons/Delete';
+import Fab from '@material-ui/core/Fab';
+
 
 class Product extends React.Component {
   state = { };
@@ -17,12 +20,17 @@ class Product extends React.Component {
     const description = this.props.description;
     const name = this.props.name;
     return (
-      <ListItem className='product-item' onClick={this.openProduct}>
-        <ListItemText
-          primary={name}
-          secondary={description}
-        />
-      </ListItem>
+      <div className='product-item'>
+        <ListItem onClick={this.openProduct}>
+          <ListItemText
+            primary={name}
+            secondary={description}
+          />
+        </ListItem>
+        <Fab disabled aria-label="delete" className='product-button-delete'>
+          <DeleteIcon />
+        </Fab>
+      </div>
     );
   }
 }
