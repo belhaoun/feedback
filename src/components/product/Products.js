@@ -22,8 +22,9 @@ class Products extends React.Component {
   };
 
   addProduct = () => {
+    let id = Math.random().toString(36).substring(7);
     const product = {
-      id : "0000",
+      id : id,
       name : "new Product",
       description : "new"
     };
