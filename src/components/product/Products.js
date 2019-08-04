@@ -22,9 +22,12 @@ class Products extends React.Component {
   };
 
   deleteProductAction = (id) => {
-    console.log("delete Product depuis parent");
-    id = "1111";
-    const index = 0;
+    const index = this.state.productList.findIndex(    
+      function (elem) {
+        return elem.id === id;
+      }
+    );
+    console.log(index);
     if (index > -1) {
       this.setState(state => {
         state.productList.splice(index, 1);

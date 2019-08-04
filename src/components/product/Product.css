@@ -8,8 +8,18 @@
 }
 
 .product-button-delete {
-    top: -62px;
-    left: calc(100% - 62px);
+    top: -47px;
+    left: calc(100% - 40px);
+    position: relative;
+    cursor: pointer;
+    color: #900000;
+}
+
+.product-button-delete:hover {
+    font-size : 30px;
+    top: -50px;
+    left: calc(100% - 43px);
+    
 }
 
 

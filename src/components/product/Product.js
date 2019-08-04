@@ -10,8 +10,8 @@ class Product extends React.Component {
   state = { };
 
   deleteProduct = () => {
-    console.log("delete depuit lenfant");
-    this.props.deleteProductAction();
+    const id = this.props.id;
+    this.props.deleteProductAction(id);
   }
 
   openProduct = () => {
@@ -32,9 +32,7 @@ class Product extends React.Component {
             secondary={description}
           />
         </ListItem>
-        <Fab aria-label="delete" className='product-button-delete' onClick={this.deleteProduct}>
-          <DeleteIcon />
-        </Fab>
+        <DeleteIcon className='product-button-delete' onClick={this.deleteProduct}/>
       </div>
     );
   }
