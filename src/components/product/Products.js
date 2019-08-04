@@ -21,6 +21,20 @@ class Products extends React.Component {
     ]
   };
 
+  deleteProductAction = (id) => {
+    console.log("delete Product depuis parent");
+    id = "1111";
+    const index = 0;
+    if (index > -1) {
+      this.setState(state => {
+        state.productList.splice(index, 1);
+        return {
+          productList : state.productList
+        }; 
+      });
+    }
+  }
+
   addProduct = () => {
     let id = Math.random().toString(36).substring(7);
     const product = {
@@ -41,7 +55,14 @@ class Products extends React.Component {
     
     for(let i = 0; i < this.state.productList.length; i++) {
       const product = this.state.productList[i];
-      productsHTML.push( <Product key={product.id} id={product.id} name={product.name} description={product.description}/>);
+      productsHTML.push(
+        <Product key={product.id} 
+                 id={product.id}
+                 name={product.name} 
+                 description={product.description}
+                 deleteProductAction={this.deleteProductAction}/>
+                 
+      );
     }
     return (
       <div>
