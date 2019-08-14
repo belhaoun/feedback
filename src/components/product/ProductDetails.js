@@ -5,9 +5,16 @@ class ProductDetails extends React.Component {
   state = {};
 
   render() {
+    console.log(this.props.match.params.id);
+    const product = {
+        id : 2222,
+        name : "Mercedes",
+        description : 'The Mercedes-AMG GT combines the fascination of an authentic sports car with segment-specific technology leadership and high practicality. With a top speed of 304 km/h and an acceleration from 0 to 100 km/h in 4.0 seconds, the Mercedes-AMG GT fits optimally into a sporty lifestyle. He expresses the essence of the performance brand AMG.' 
+    };
     return (
       <div>
-          <h1>Hello Word is ProductDetails</h1>
+          <h1>{product.name}</h1>
+          <p>{product.description}</p>
       </div>
     );
   }
