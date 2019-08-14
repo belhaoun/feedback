@@ -18,6 +18,12 @@ class Product extends React.Component {
     const id = this.props.id;
     const name = this.props.name;
     console.log("id : " + id + " name : " + name);
+    const urlProduct = "/product/" + id;
+    console.log("je vais ouvrie ce chemain",urlProduct);
+    window.location.replace(urlProduct);
+    console.log("je finis ici");
+
+
   }
 
   render() {
