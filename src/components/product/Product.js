@@ -21,9 +21,6 @@ class Product extends React.Component {
     const urlProduct = "/product/" + id;
     console.log("je vais ouvrie ce chemain",urlProduct);
     window.location.replace(urlProduct);
-    console.log("je finis ici");
-
-
   }
 
   render() {
