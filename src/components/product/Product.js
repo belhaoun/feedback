@@ -7,7 +7,7 @@ import Fab from '@material-ui/core/Fab';
 
 
 class Product extends React.Component {
-  state = { };
+  state = {};
 
   deleteProduct = () => {
     const id = this.props.id;
@@ -19,7 +19,7 @@ class Product extends React.Component {
     const name = this.props.name;
     console.log("id : " + id + " name : " + name);
   }
-  
+
   render() {
     const id = this.props.id;
     const description = this.props.description;
@@ -32,7 +32,9 @@ class Product extends React.Component {
             secondary={description}
           />
         </ListItem>
-        <DeleteIcon className='product-button-delete' onClick={this.deleteProduct}/>
+        <DeleteIcon 
+          className='product-button-delete' 
+          onClick={this.deleteProduct} />
       </div>
     );
   }

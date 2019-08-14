@@ -8,6 +8,8 @@ import Error from "./components/Error";
 import Navigation from "./components/Navigation";
 import Login from "./components/authentication/Login";
 import Products from "./components/product/Products";
+import ProductDetails from "./components/product/ProductDetails";
+
 
 class App extends Component {
   render() {
@@ -19,6 +21,7 @@ class App extends Component {
             <Route path="/" component={Home} exact />
             <Route path="/login" component={Login} />
             <Route path="/products" component={Products} />
+            <Route path="/product/:id" component={ProductDetails} />
             <Route component={Error} />
           </Switch>
         </div>
