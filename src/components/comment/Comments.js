@@ -5,14 +5,30 @@ import Button from '@material-ui/core/Button';
 
 
 class Comments extends React.Component {
-  state = {};
+  state = {
+      comments : this.props.comments
+  };
 
   addComment = () => {
     console.log("Click !!");
   }
 
+  addComment = () => {
+    let id = Math.random().toString(36).substring(7);
+    const comment = {
+      id : id,
+      text : "new text"
+    };
+    this.setState(state => {
+      state.comments.push(comment);
+      return {
+        comments : state.comments
+      }; 
+    });
+  }
+
   render() {
-    const comments = this.props.comments;
+    const comments = this.state.comments;
     const commentsHTML = [];
 
     for(let i = 0; i < comments.length; i++) {
