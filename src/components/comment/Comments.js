@@ -4,13 +4,27 @@ import List from '@material-ui/core/List';
 class Comments extends React.Component {
   state = {};
 
-
   render() {
+    const commentList = [
+        {
+            id : '222',
+            text : 'jaime pas ce produit'
+        },
+        {
+            id : '223',
+            text : 'trop cher'
+        },
+        {
+            id : '224',
+            text : 'super !!'
+        }
+    ];
     const commentsHTML = [];
 
-    for(let i = 0; i < 10; i++) {
+    for(let i = 0; i < commentList.length; i++) {
+        const comment = commentList[i];
         commentsHTML.push(
-            <p>Comment {i + 1}</p>
+            <p>{comment.text}</p>
         );
     }
     
