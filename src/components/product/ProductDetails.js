@@ -6,6 +6,24 @@ class ProductDetails extends React.Component {
   state = {};
 
   render() {
+    const commentList = [
+      {
+          id : '222',
+          text : 'jaime pas ce produit'
+      },
+      {
+          id : '223',
+          text : 'trop cher'
+      },
+      {
+          id : '224',
+          text : 'super !!'
+      },
+      {
+        id : '0000',
+        text : 'cool !!'
+      }
+    ];
     console.log(this.props.match.params.id);
     const product = {
         id : 2222,
@@ -17,7 +35,7 @@ class ProductDetails extends React.Component {
           <h1 className="product-name">{product.name}</h1>
           <p>{product.description}</p>
           <h4>Comments : </h4>
-          <Comments />
+          <Comments comments={commentList}/>
       </div>
     );
   }
