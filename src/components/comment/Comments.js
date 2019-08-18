@@ -1,5 +1,7 @@
 import React from 'react';
 import List from '@material-ui/core/List';
+import Comment from './Comment';
+
 
 class Comments extends React.Component {
   state = {};
@@ -24,7 +26,8 @@ class Comments extends React.Component {
     for(let i = 0; i < commentList.length; i++) {
         const comment = commentList[i];
         commentsHTML.push(
-            <p>{comment.text}</p>
+            <Comment text={comment.text}
+                     id={comment.id} />  
         );
     }
     
