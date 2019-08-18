@@ -1,10 +1,15 @@
 import React from 'react';
 import List from '@material-ui/core/List';
 import Comment from './Comment';
+import Button from '@material-ui/core/Button';
 
 
 class Comments extends React.Component {
   state = {};
+
+  addComment = () => {
+    console.log("Click !!");
+  }
 
   render() {
     const comments = this.props.comments;
@@ -14,7 +19,8 @@ class Comments extends React.Component {
         const comment = comments[i];
         commentsHTML.push(
             <Comment text={comment.text}
-                     id={comment.id} />  
+                     id={comment.id}
+                     key={comment.id} />  
         );
     }
     
@@ -24,6 +30,11 @@ class Comments extends React.Component {
             <List>
                 {commentsHTML}
             </List>
+            <Button variant="contained" 
+                    color="primary"
+                    onClick={this.addComment}>
+                Add Comment
+            </Button>
         </div>
       
     );
