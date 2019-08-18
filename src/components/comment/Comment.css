@@ -1,0 +1,9 @@
+.comment-item {
+    font-style: italic;
+    border: solid 1px;
+    background-color: aliceblue;
+    margin-bottom: 6px;
+    padding: 6px;
+    border-radius: 5px;
+
+} 
