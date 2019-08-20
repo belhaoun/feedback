@@ -11,7 +11,6 @@ class Comment extends React.Component {
       const user = this.props.user;
       const text = this.props.text;
       const id = this.props.id;
-      console.log("hELLO", date.toString());
       return (
         <div className='comment-item'>
             <p>{text}</p>

@@ -22,3 +22,7 @@
     right: 6px;
     bottom: -10px;
 }
+
+.comment-textfield {
+    width: 100%;
+}
