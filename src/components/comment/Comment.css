@@ -5,5 +5,20 @@
     margin-bottom: 6px;
     padding: 6px;
     border-radius: 5px;
-
+    position: relative;
 } 
+.comment-user {
+    font-size: 12px;
+    position: absolute;
+    color: #01579b;
+    right: 6px;
+    top: -10px;
+}
+
+.comment-date {
+    font-size: 12px;
+    position: absolute;
+    color: #01579b;
+    right: 6px;
+    bottom: -10px;
+}

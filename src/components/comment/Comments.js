@@ -16,7 +16,9 @@ class Comments extends React.Component {
   addComment = () => {
     let id = Math.random().toString(36).substring(7);
     const comment = {
+      date : 'new text',
       id : id,
+      user : 'new user',
       text : "new text"
     };
     this.setState(state => {
@@ -34,9 +36,11 @@ class Comments extends React.Component {
     for(let i = 0; i < comments.length; i++) {
         const comment = comments[i];
         commentsHTML.push(
-            <Comment text={comment.text}
+            <Comment user={comment.user}
+                     text={comment.text}
                      id={comment.id}
-                     key={comment.id} />  
+                     key={comment.id} 
+                     date={comment.date}/>  
         );
     }
     

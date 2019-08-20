@@ -13,15 +13,21 @@ class ProductDetails extends React.Component {
         description : 'The Mercedes-AMG GT combines the fascination of an authentic sports car with segment-specific technology leadership and high practicality. With a top speed of 304 km/h and an acceleration from 0 to 100 km/h in 4.0 seconds, the Mercedes-AMG GT fits optimally into a sporty lifestyle. He expresses the essence of the performance brand AMG.',
         comments : [
           {
+              date : new Date(),
               id : '222',
+              user : 'badr',
               text : 'jaime pas ce produit'
           },
-          {
+          {   
+              date : new Date(),
               id : '223',
+              user : 'amine',
               text : 'trop cher'
           },
-          {
+          {   
+              date : new Date(),
               id : '224',
+              user : 'abdrahman',
               text : 'super !!'
           }
         ]  
