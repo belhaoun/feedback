@@ -2,24 +2,12 @@ import React from 'react';
 import List from '@material-ui/core/List';
 import Product from './Product';
 import Button from '@material-ui/core/Button';
+import { getProductList } from '../../actions/productAction'; 
+import { connect } from 'react-redux';
 
 
 class Products extends React.Component {
-  state = {
-    productList :  [
-      { 
-        id : '1111',
-        name : 'Television',
-        description : 'made in Germany'
-      },
-      {
-        id : '1112',
-        name : 'Laptop',
-        description : 'made in USA'
-    
-      }
-    ]
-  };
+  state = {};
 
   deleteProductAction = (id) => {
     const index = this.state.productList.findIndex(    
@@ -52,12 +40,18 @@ class Products extends React.Component {
       }; 
     });
   }
+
+  componentWillMount() {
+    const {getProductList} = this.props;
+    getProductList();
+  }
   
   render() {
+    console.log(this.props.productList);
     const productsHTML = [];
     
-    for(let i = 0; i < this.state.productList.length; i++) {
-      const product = this.state.productList[i];
+    for(let i = 0; i <  this.props.productList.length; i++) {
+      const product =  this.props.productList[i];
       productsHTML.push(
         <Product key={product.id} 
                  id={product.id}
@@ -81,4 +75,17 @@ class Products extends React.Component {
   }
 }
 
-export default Products;
+function mapStateToProps(store) {
+
+  console.log("--------------------------");
+  console.log(store.productData.productList);
+
+
+  return {
+    productList : store.productData.productList || []
+  };
+}
+
+
+export default connect(mapStateToProps, { getProductList })(Products);
+

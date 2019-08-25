@@ -6,10 +6,11 @@ import * as types from '../constants/ActionTypes';
  */ 
 export function getProductList() {
     // this List is suposed to be goten Data from Database 
+    //console.log("je passe par ici 1 ");
     const productList =  [
         { 
             id : '1111',
-            name : 'Television',
+            name : 'Samsung',
             description : 'made in Germany'
         },
         {
