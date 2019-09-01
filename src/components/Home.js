@@ -1,13 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import Menu from './Menu';
 
 function Pricing(props) {
   const { classes } = props;
 
   return (
-    <React.Fragment>
-      <h1>Hello Word !</h1>
-    </React.Fragment>
+      <div>
+        <Menu />
+      </div>
   );
 }
 
