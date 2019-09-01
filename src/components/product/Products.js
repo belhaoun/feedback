@@ -2,7 +2,7 @@ import React from 'react';
 import List from '@material-ui/core/List';
 import Product from './Product';
 import Button from '@material-ui/core/Button';
-import { getProductList } from '../../actions/productAction'; 
+import { getProductList, addNewProduct } from '../../actions/productAction'; 
 import { connect } from 'react-redux';
 
 
@@ -33,12 +33,9 @@ class Products extends React.Component {
       name : "new Product",
       description : "new"
     };
-    this.setState(state => {
-      state.productList.push(product);
-      return {
-        productList : state.productList
-      }; 
-    });
+    // addNewProduct(product)
+    const {addNewProduct} = this.props;
+    addNewProduct(product);
   }
 
   componentWillMount() {
@@ -77,15 +74,11 @@ class Products extends React.Component {
 
 function mapStateToProps(store) {
 
-  console.log("--------------------------");
-  console.log(store.productData.productList);
-
-
   return {
     productList : store.productData.productList || []
   };
 }
 
 
-export default connect(mapStateToProps, { getProductList })(Products);
+export default connect(mapStateToProps, { getProductList, addNewProduct })(Products);
 

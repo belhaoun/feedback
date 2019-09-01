@@ -25,3 +25,10 @@ export function getProductList() {
       payload: productList
     }
 }
+
+export function addNewProduct(product) {
+    return {
+      type: types.ADD_NEW_PRODUCT,
+      payload: product
+    }
+}
