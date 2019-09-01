@@ -1,19 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Menu from './Menu';
 
-function Pricing(props) {
-  const { classes } = props;
+function Home(props) {
 
   return (
       <div>
-        <Menu />
+        <p>je suis dans Home</p>
       </div>
   );
 }
-
-Pricing.propTypes = {
-  classes: PropTypes.object.isRequired,
-};
-
-export default Pricing;
+export default Home;

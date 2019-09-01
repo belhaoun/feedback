@@ -8,17 +8,20 @@ class Menu extends React.Component {
     this.state = {}; 
   }
 
+  goToHome = () => {
+    const urlHome = "/";
+    window.location.replace(urlHome);
+  }
+
   goToProducts = () => {
-      console.log("products");
       const urlProducts = "/products";
       window.location.replace(urlProducts);
   }
   
-
   render() {  
     return (
         <MenuList>
-            <MenuItem>Profile</MenuItem>
+            <MenuItem onClick={this.goToHome}>Home</MenuItem>
             <MenuItem onClick={this.goToProducts}>Products </MenuItem>
         </MenuList>
     );
