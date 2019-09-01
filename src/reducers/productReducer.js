@@ -1,6 +1,7 @@
 import {
     GET_PRODUCT_LIST, 
-    ADD_NEW_PRODUCT
+    ADD_NEW_PRODUCT,
+    DELETE_PRODUCT
 } from '../constants/ActionTypes';
 import Product from '../components/product/Product';
   
@@ -13,7 +14,9 @@ export default function (state = {}, action) {
             const product = action.payload;
             const productList = [...state.productList];
             productList.push(product);
-            return { ...state, productList : productList };
+            return {...state, productList : productList };
+        case DELETE_PRODUCT :
+            return {...state, productList : action.payload};
     }
 
     return state;

@@ -7,7 +7,12 @@ import Fab from '@material-ui/core/Fab';
 
 
 class Product extends React.Component {
-  state = {};
+  constructor(props) {
+    super(props);
+    this.state = {};
+    this.deleteProduct = this.deleteProduct.bind(this);
+    this.openProduct = this.openProduct.bind(this);
+  }
 
   deleteProduct = () => {
     const id = this.props.id;

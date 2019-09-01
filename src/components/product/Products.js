@@ -2,29 +2,12 @@ import React from 'react';
 import List from '@material-ui/core/List';
 import Product from './Product';
 import Button from '@material-ui/core/Button';
-import { getProductList, addNewProduct } from '../../actions/productAction'; 
+import { getProductList, addNewProduct, deleteProduct } from '../../actions/productAction'; 
 import { connect } from 'react-redux';
 
 
 class Products extends React.Component {
   state = {};
-
-  deleteProductAction = (id) => {
-    const index = this.state.productList.findIndex(    
-      function (elem) {
-        return elem.id === id;
-      }
-    );
-    console.log(index);
-    if (index > -1) {
-      this.setState(state => {
-        state.productList.splice(index, 1);
-        return {
-          productList : state.productList
-        }; 
-      });
-    }
-  }
 
   addProduct = () => {
     let id = Math.random().toString(36).substring(7);
@@ -47,6 +30,8 @@ class Products extends React.Component {
     console.log(this.props.productList);
     const productsHTML = [];
     
+    const {deleteProduct} = this.props;
+
     for(let i = 0; i <  this.props.productList.length; i++) {
       const product =  this.props.productList[i];
       productsHTML.push(
@@ -54,7 +39,7 @@ class Products extends React.Component {
                  id={product.id}
                  name={product.name} 
                  description={product.description}
-                 deleteProductAction={this.deleteProductAction}/>
+                 deleteProductAction={deleteProduct}/>
                  
       );
     }
@@ -80,5 +65,5 @@ function mapStateToProps(store) {
 }
 
 
-export default connect(mapStateToProps, { getProductList, addNewProduct })(Products);
+export default connect(mapStateToProps, { getProductList, addNewProduct, deleteProduct })(Products);
 

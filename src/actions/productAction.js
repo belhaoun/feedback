@@ -32,3 +32,21 @@ export function addNewProduct(product) {
       payload: product
     }
 }
+
+export function deleteProduct(id) {
+    // this function is gonna call the backend and ask him 
+    // to delete the product with this id
+    // backend deletes the product and return the new list 
+    const newProductList =  [
+        {
+            id : '1112',
+            name : 'Laptop',
+            description : 'made in USA'
+        
+        }
+    ];
+    return {
+        type: types.DELETE_PRODUCT,
+        payload: newProductList
+    }
+}
