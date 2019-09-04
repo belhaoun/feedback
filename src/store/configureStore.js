@@ -11,8 +11,8 @@ const configureStore = (initialeState) => {
     rootReducer,
     initialeState,
     compose(
-      applyMiddleware(thunk)//,
-      //window.devToolsExtension ? window.devToolsExtension() : undefined
+      applyMiddleware(thunk),
+      window.devToolsExtension ? window.devToolsExtension() : undefined
     )
     // composeEnhancers(applyMiddleware(thunk))
   );

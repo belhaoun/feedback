@@ -19,17 +19,19 @@ class App extends Component {
       <Router history={history}>
         <div>
           <Navigation />
-          <div className="app-menu">
-            <Menu />
-          </div>
-          <div className="app-page">
-            <Switch>
-              <Route path="/" component={Home} exact />
-              <Route path="/login" component={Login} />
-              <Route path="/products" component={Products} />
-              <Route path="/product/:id" component={ProductDetails} />
-              <Route component={Error} />
-            </Switch>
+          <div className="app-wrapper">
+            <div className="app-menu">
+              <Menu />
+            </div>
+            <div className="app-page">
+              <Switch>
+                <Route path="/" component={Home} exact />
+                <Route path="/login" component={Login} />
+                <Route path="/products" component={Products} />
+                <Route path="/product/:id" component={ProductDetails} />
+                <Route component={Error} />
+              </Switch>
+            </div>
           </div>
         </div>
       </Router>

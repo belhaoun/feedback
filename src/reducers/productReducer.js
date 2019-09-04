@@ -3,21 +3,19 @@ import {
     ADD_NEW_PRODUCT,
     DELETE_PRODUCT
 } from '../constants/ActionTypes';
-import Product from '../components/product/Product';
   
-export default function (state = {}, action) {
-    //console.log("je passe ici 2", action);
+export default function (store = {}, action) {
     switch (action.type) {
         case GET_PRODUCT_LIST :
-            return { ...state, productList : action.payload };
+            return { ...store, productList : action.payload };
         case ADD_NEW_PRODUCT :
             const product = action.payload;
-            const productList = [...state.productList];
+            const productList = [...store.productList];
             productList.push(product);
-            return {...state, productList : productList };
+            return {...store, productList : productList };
         case DELETE_PRODUCT :
-            return {...state, productList : action.payload};
+            return {...store, productList : action.payload};
     }
 
-    return state;
+    return store;
 }

@@ -48,7 +48,9 @@ class Products extends React.Component {
         <List>
         {productsHTML}
         </List>
-        <Button variant="contained" color="primary" onClick={this.addProduct}>
+        <Button variant="contained"
+                color="primary" 
+                onClick={this.addProduct}>
           Add Product
         </Button>
       </div>
