@@ -35,8 +35,8 @@ class Products extends React.Component {
     for(let i = 0; i <  this.props.productList.length; i++) {
       const product =  this.props.productList[i];
       productsHTML.push(
-        <Product key={product.id} 
-                 id={product.id}
+        <Product key={product._id.$oid} 
+                 id={product._id.$oid}
                  name={product.name} 
                  description={product.description}
                  deleteProductAction={deleteProduct}/>
