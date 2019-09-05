@@ -16,19 +16,22 @@ class ProductDetails extends React.Component {
               date : new Date(),
               id : '222',
               user : 'badr',
-              text : 'jaime pas ce produit'
+              text : 'jaime pas ce produit',
+              countLike : 5
           },
           {   
               date : new Date(),
               id : '223',
               user : 'amine',
-              text : 'trop cher'
+              text : 'trop cher',
+              countLike : 6
           },
           {   
               date : new Date(),
               id : '224',
               user : 'abdrahman',
-              text : 'super !!'
+              text : 'super !!',
+              countLike : 7
           }
         ]  
     };
@@ -36,6 +39,7 @@ class ProductDetails extends React.Component {
       <div className="product-details">
           <h1 className="product-name">{product.name}</h1>
           <p>{product.description}</p>
+          <p>{product.countLike}</p>
           <h4>Comments : </h4>
           <Comments comments={product.comments}/>
       </div>

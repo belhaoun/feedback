@@ -27,26 +27,16 @@ class Products extends React.Component {
   }
   
   render() {
-    console.log(this.props.productList);
-    const productsHTML = [];
-    
-    const {deleteProduct} = this.props;
-
-    for(let i = 0; i <  this.props.productList.length; i++) {
-      const product =  this.props.productList[i];
-      productsHTML.push(
-        <Product key={product._id.$oid} 
-                 id={product._id.$oid}
-                 name={product.name} 
-                 description={product.description}
-                 deleteProductAction={deleteProduct}/>
-                 
-      );
-    }
+    const {deleteProduct, productList} = this.props;
     return (
       <div>
         <List>
-        {productsHTML}
+        { productList.map(product => <Product key={product._id.$oid} 
+                 id={product._id.$oid}
+                 name={product.name} 
+                 description={product.description}
+                 deleteProductAction={deleteProduct}/>)
+        }
         </List>
         <Button variant="contained"
                 color="primary" 
@@ -59,13 +49,12 @@ class Products extends React.Component {
   }
 }
 
-function mapStateToProps(store) {
-
+function getDataFromStore(store) {
   return {
     productList : store.productData.productList || []
   };
 }
 
 
-export default connect(mapStateToProps, { getProductList, addNewProduct, deleteProduct })(Products);
+export default connect(getDataFromStore, { getProductList, addNewProduct, deleteProduct })(Products);
 

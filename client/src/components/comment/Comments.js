@@ -47,7 +47,8 @@ class Comments extends React.Component {
                      text={comment.text}
                      id={comment.id}
                      key={comment.id} 
-                     date={comment.date}/>  
+                     date={comment.date}
+                     countLike={comment.countLike}/>  
         );
     }
     

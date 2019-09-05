@@ -7,6 +7,13 @@
     border-radius: 5px;
     position: relative;
 } 
+.comment-like {
+    font-size: 12px;
+    position: absolute;
+    color: #ff5252;
+    right: 6px;
+    top: 12px;
+}
 .comment-user {
     font-size: 12px;
     position: absolute;

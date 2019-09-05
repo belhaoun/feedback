@@ -7,12 +7,13 @@ import axios from 'axios';
  * i.e get list Product from Data Base
  */ 
 export function getProductList() {
- 
     return function (dispatch) {
         return axios.get(`${API_URL}/products`)
             .then(response => {
-                console.log(response);
-                dispatch({ type: types.GET_PRODUCT_LIST, payload : response.data });
+                dispatch({
+                    type: types.GET_PRODUCT_LIST,
+                    payload : response.data
+                });
             })   
     }
 }
