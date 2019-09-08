@@ -6,7 +6,6 @@ import TextField from '@material-ui/core/TextField';
 
 class Comments extends React.Component {
   state = {
-      comments : this.props.comments || [],
       inputValue : ""
   };
 
@@ -21,13 +20,13 @@ class Comments extends React.Component {
       user : 'new user',
       text : this.state.inputValue
     };
-    this.setState(state => {
+    /*this.setState(state => {
       state.comments.push(comment);
       return {
         comments : state.comments,
         inputValue : ""
       }; 
-    });
+    });*/
   }
 
   updateInputValue = (evt) => {
@@ -37,7 +36,7 @@ class Comments extends React.Component {
   }
 
   render() {
-    const comments = this.state.comments;
+    const comments = this.props.comments;
     
     return (
         <div>

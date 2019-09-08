@@ -10,7 +10,7 @@ class Comment extends React.Component {
       const date = this.props.date;
       const user = this.props.user;
       const text = this.props.text;
-      const countLike = this.props.countLike;
+      const countLike = this.props.countLike || 0;
       const id = this.props.id;
       return (
         <div className='comment-item'>

@@ -1,7 +1,8 @@
 import {
     GET_PRODUCT_LIST, 
     ADD_NEW_PRODUCT,
-    DELETE_PRODUCT
+    DELETE_PRODUCT,
+    GET_PRODUCT
 } from '../constants/ActionTypes';
   
 export default function (store = {}, action) {
@@ -15,6 +16,9 @@ export default function (store = {}, action) {
             return {...store, productList : productList };
         case DELETE_PRODUCT :
             return {...store, productList : action.payload};
+        case GET_PRODUCT :
+            return {...store, product : action.payload};
+
     }
 
     return store;

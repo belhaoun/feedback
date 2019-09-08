@@ -1,17 +1,21 @@
 import React from 'react';
 import './Product.css';
 import Comments from '../comment/Comments';
+import {getProduct} from '../../actions/productAction'; 
+import { connect } from 'react-redux';
 
 class ProductDetails extends React.Component {
   state = {};
 
+  componentWillMount() {
+    const {getProduct} = this.props;
+    const id = this.props.match.params.id;
+    getProduct(id);
+  }
+  
   render() {
-
-    const product = {
-      name : "Mercesedes",
-      description : "good"
-
-    };
+    const { product } = this.props;
+    
     return (
       <div className="product-details">
           <h1 className="product-name">{product.name}</h1>
@@ -23,4 +27,10 @@ class ProductDetails extends React.Component {
   }
 }
 
-export default ProductDetails;
+function getDataFromStore(store) {
+  return {
+    product : store.productData.product || {}
+  };
+}
+
+export default connect(getDataFromStore, {getProduct})(ProductDetails);
