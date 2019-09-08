@@ -6,7 +6,7 @@ import TextField from '@material-ui/core/TextField';
 
 class Comments extends React.Component {
   state = {
-      comments : this.props.comments,
+      comments : this.props.comments || [],
       inputValue : ""
   };
 
@@ -38,25 +38,19 @@ class Comments extends React.Component {
 
   render() {
     const comments = this.state.comments;
-    const commentsHTML = [];
-
-    for(let i = 0; i < comments.length; i++) {
-        const comment = comments[i];
-        commentsHTML.push(
-            <Comment user={comment.user}
-                     text={comment.text}
-                     id={comment.id}
-                     key={comment.id} 
-                     date={comment.date}
-                     countLike={comment.countLike}/>  
-        );
-    }
-    
     
     return (
         <div>
             <List>
-                {commentsHTML}
+                {comments && comments.map(comment => <Comment user={comment.user}
+                     text={comment.text}
+                     id={comment.id}
+                     key={comment.id} 
+                     date={comment.date}
+                     countLike={comment.countLike}/>)
+        }
+
+
             </List>
             
             <TextField
