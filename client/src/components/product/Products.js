@@ -12,11 +12,12 @@ class Products extends React.Component {
   addProduct = () => {
     let id = Math.random().toString(36).substring(7);
     const product = {
-      id : id,
+      _id : {
+        $oid : id
+      },
       name : "new Product",
       description : "new"
     };
-    // addNewProduct(product)
     const {addNewProduct} = this.props;
     addNewProduct(product);
   }
