@@ -107,10 +107,10 @@ class Products extends React.Component {
           <DialogActions>
             <Button onClick={this.handleClose} color="primary">
               Cancel
-          </Button>
-            <Button onClick={this.addProduct} color="primary">
+            </Button>
+            {this.state.name && this.state.description && <Button onClick={this.addProduct} color="primary">
               Save
-          </Button>
+            </Button>}
           </DialogActions>
         </Dialog>
       </div>
