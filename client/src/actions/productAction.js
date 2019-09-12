@@ -38,21 +38,13 @@ export function addNewProduct(product) {
 }
 
 export function deleteProduct(id) {
-    // this function is gonna call the backend and ask him 
-    // to delete the product with this id
-    // backend deletes the product and return the new list 
-    const newProductList =  [
-        {
-            _id : {
-                $oid : "qwe"
-            },
-            name : 'Laptop',
-            description : 'made in USA'
-        
-        }
-    ];
-    return {
-        type: types.DELETE_PRODUCT,
-        payload: newProductList
+    return function (dispatch) {
+        return axios.delete(`${API_URL}/product/${id}`)
+            .then(response => {
+                dispatch({
+                    type: types.GET_PRODUCT_LIST,
+                    payload : response.data
+                });
+            })   
     }
 }

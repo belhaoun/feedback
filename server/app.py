@@ -20,12 +20,19 @@ def products():
     except Exception, e:
         return dumps({'error' : str(e)})
 
-
 @app.route("/product/<id>", methods = ['GET'])
-def product(id):
+def getProduct(id):
     try:
         product = db.products.find_one({"_id": ObjectId(id)})
         return dumps(product)
+    except Exception, e:
+        return dumps({'error' : str(e)})
 
+@app.route("/product/<id>", methods = ['DELETE'])
+def deleteProduct(id):
+    try:
+        db.products.delete_one({'_id': ObjectId(id)})
+        products = db.products.find()
+        return dumps(products)
     except Exception, e:
         return dumps({'error' : str(e)})
