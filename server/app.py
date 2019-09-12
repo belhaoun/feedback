@@ -28,6 +28,18 @@ def getProduct(id):
     except Exception, e:
         return dumps({'error' : str(e)})
 
+@app.route("/product", methods = ['POST'])
+def addProduct():
+    try:
+        product = request.json['product']
+        _name = product['name']
+        _description = product['description']
+        objectIdProduct = db.products.insert({'name': _name, 'description': _description })
+        result = db.products.find_one({"_id": objectIdProduct})
+        return dumps(result)
+    except Exception, e:
+        return dumps({'error' : str(e)})
+
 @app.route("/product/<id>", methods = ['DELETE'])
 def deleteProduct(id):
     try:

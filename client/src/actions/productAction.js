@@ -31,9 +31,14 @@ export function getProduct(id) {
 }
 
 export function addNewProduct(product) {
-    return {
-      type: types.ADD_NEW_PRODUCT,
-      payload: product
+    return function (dispatch) {
+        return axios.post(`${API_URL}/product`,{product : product})
+            .then(response => {
+                dispatch({
+                    type : types.ADD_NEW_PRODUCT,
+                    payload : response.data
+                })
+            })   
     }
 }
 
