@@ -2,44 +2,117 @@ import React from 'react';
 import List from '@material-ui/core/List';
 import Product from './Product';
 import Button from '@material-ui/core/Button';
-import { getProductList, addNewProduct, deleteProduct } from '../../actions/productAction'; 
+import { getProductList, addNewProduct, deleteProduct } from '../../actions/productAction';
 import { connect } from 'react-redux';
+import TextField from '@material-ui/core/TextField';
+import Dialog from '@material-ui/core/Dialog';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogContent from '@material-ui/core/DialogContent';
+import DialogContentText from '@material-ui/core/DialogContentText';
+import DialogTitle from '@material-ui/core/DialogTitle';
 
 
 class Products extends React.Component {
-  state = {};
+  state = {
+    name: "",
+    description: "",
+    open: false
+  };
+
+  updateInputValue = (evt) => {
+    this.setState({
+      [evt.target.id]: evt.target.value
+    });
+  }
+
+  setOpen = (value) => {
+    this.setState({
+      open: value
+    });
+  }
+
+  handleClickOpen = () => {
+    this.setOpen(true);
+  }
+
+  handleClose = () => {
+    this.setOpen(false);
+  }
 
   addProduct = () => {
     const product = {
-      name : "new Product",
-      description : "new"
+      name: this.state.name,
+      description: this.state.description
     };
-    const {addNewProduct} = this.props;
+    const { addNewProduct } = this.props;
     addNewProduct(product);
+    this.handleClose();
+    this.setState({
+      name: "",
+      description: ""
+    });
+
   }
 
   componentWillMount() {
-    const {getProductList} = this.props;
+    const { getProductList } = this.props;
     getProductList();
   }
-  
+
   render() {
-    const {deleteProduct, productList} = this.props;
+    const { deleteProduct, productList } = this.props;
     return (
       <div>
         <List>
-        { productList.map(product => <Product key={product._id.$oid} 
-                 id={product._id.$oid}
-                 name={product.name} 
-                 description={product.description}
-                 deleteProductAction={deleteProduct}/>)
-        }
+          {productList.map(product => <Product key={product._id.$oid}
+            id={product._id.$oid}
+            name={product.name}
+            description={product.description}
+            deleteProductAction={deleteProduct} />)
+          }
         </List>
         <Button variant="contained"
-                color="primary" 
-                onClick={this.addProduct}>
+          color="primary"
+          onClick={this.handleClickOpen}>
           Add Product
         </Button>
+        <Dialog open={this.state.open} onClose={this.handleClose}>
+          <DialogTitle>Product</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+
+            </DialogContentText>
+            <TextField
+              autoFocus
+              margin="dense"
+              id="name"
+              label="Name"
+              type="name"
+              value={this.state.name}
+              onChange={this.updateInputValue}
+              fullWidth
+            />
+            <TextField
+              autoFocus
+              margin="dense"
+              id="description"
+              label="Description"
+              type="description"
+              multiline
+              value={this.state.description}
+              onChange={this.updateInputValue}
+              fullWidth
+            />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={this.handleClose} color="primary">
+              Cancel
+          </Button>
+            <Button onClick={this.addProduct} color="primary">
+              Save
+          </Button>
+          </DialogActions>
+        </Dialog>
       </div>
 
     );
@@ -48,7 +121,7 @@ class Products extends React.Component {
 
 function getDataFromStore(store) {
   return {
-    productList : store.productData.productList || []
+    productList: store.productData.productList || []
   };
 }
 
