@@ -15,6 +15,7 @@ class Product extends React.Component {
   }
 
   deleteProduct = () => {
+    console.log("------1------");
     const id = this.props.id;
     this.props.deleteProductAction(id);
   }

@@ -43,7 +43,9 @@ export function deleteProduct(id) {
     // backend deletes the product and return the new list 
     const newProductList =  [
         {
-            id : '1112',
+            _id : {
+                $oid : "qwe"
+            },
             name : 'Laptop',
             description : 'made in USA'
         
