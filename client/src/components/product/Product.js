@@ -15,7 +15,6 @@ class Product extends React.Component {
   }
 
   deleteProduct = () => {
-    console.log("------1------");
     const id = this.props.id;
     this.props.deleteProductAction(id);
   }
@@ -23,9 +22,7 @@ class Product extends React.Component {
   openProduct = () => {
     const id = this.props.id;
     const name = this.props.name;
-    console.log("id : " + id + " name : " + name);
     const urlProduct = "/product/" + id;
-    console.log("je vais ouvrie ce chemain",urlProduct);
     window.location.replace(urlProduct);
   }
 

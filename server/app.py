@@ -48,3 +48,13 @@ def deleteProduct(id):
         return dumps(products)
     except Exception, e:
         return dumps({'error' : str(e)})
+
+@app.route("/comments/<idProduct>", methods = ['GET'])
+def getComments(idProduct):
+    try:
+        comments = db.comments.find({
+            "idProduct" : idProduct
+        })
+        return dumps(comments)
+    except Exception, e:
+        return dumps({'error' : str(e)})
