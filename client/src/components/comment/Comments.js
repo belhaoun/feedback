@@ -4,7 +4,7 @@ import Comment from './Comment';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import { connect } from 'react-redux';
-import {getCommentList} from '../../actions/commentAction';
+import {getCommentList, addNewComment} from '../../actions/commentAction';
 
 
 
@@ -17,20 +17,17 @@ class Comments extends React.Component {
     if(this.state.inputValue === "") {
       return;
     }
-    let id = Math.random().toString(36).substring(7);
+    const idProduct = this.props.idProduct;
     const comment = {
-      date : new Date(),
-      id : id,
-      user : 'new user',
+      idProduct : idProduct,
       text : this.state.inputValue
     };
-    /*this.setState(state => {
-      state.comments.push(comment);
-      return {
-        comments : state.comments,
-        inputValue : ""
-      }; 
-    });*/
+ 
+    const { addNewComment } = this.props;
+    addNewComment(comment);
+    this.setState({
+      inputValue: ""
+    });
   }
 
   updateInputValue = (evt) => {
@@ -45,6 +42,7 @@ class Comments extends React.Component {
     getCommentList(idProduct);
   }
 
+  
 
   render() {
     const comments = this.props.commentList;
@@ -90,5 +88,5 @@ function getDataFromStore(store) {
   };
 }
 
-export default connect(getDataFromStore, { getCommentList})(Comments);
+export default connect(getDataFromStore, { getCommentList, addNewComment})(Comments);
 

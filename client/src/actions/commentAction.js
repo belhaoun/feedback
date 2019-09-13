@@ -13,3 +13,15 @@ export function getCommentList(idProduct) {
             })   
     }
 }
+
+export function addNewComment(comment) {
+    return function (dispatch) {
+        return axios.post(`${API_URL}/comment`,{comment : comment})
+            .then(response => {
+                dispatch({
+                    type : types.ADD_NEW_COMMENT,
+                    payload : response.data
+                })
+            })   
+    }
+}

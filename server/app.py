@@ -58,3 +58,16 @@ def getComments(idProduct):
         return dumps(comments)
     except Exception, e:
         return dumps({'error' : str(e)})
+
+
+@app.route("/comment", methods = ['POST'])
+def addComment():
+    try:
+        comment = request.json['comment']
+        _idProduct = comment['idProduct']
+        _text = comment['text']
+        objectIdComment = db.comments.insert({'idProduct': _idProduct, 'text': _text })
+        result = db.comments.find_one({"_id": objectIdComment})
+        return dumps(result)
+    except Exception, e:
+        return dumps({'error' : str(e)})
