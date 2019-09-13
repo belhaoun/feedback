@@ -21,7 +21,7 @@ class ProductDetails extends React.Component {
           <h1 className="product-name">{product.name}</h1>
           <p>{product.description}</p>
           <h4>Comments : </h4>
-          <Comments comments={product.comments}/>
+          <Comments  />
       </div>
     );
   }

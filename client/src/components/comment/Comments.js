@@ -3,6 +3,10 @@ import List from '@material-ui/core/List';
 import Comment from './Comment';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
+import { connect } from 'react-redux';
+import {getCommentList} from '../../actions/commentAction';
+
+
 
 class Comments extends React.Component {
   state = {
@@ -35,20 +39,25 @@ class Comments extends React.Component {
     });
   }
 
+  componentWillMount() {
+    const { getCommentList } = this.props;
+    const idProduct = "5d7ac74f1922905f84efc129";
+    getCommentList(idProduct);
+  }
+
+
   render() {
-    const comments = this.props.comments;
-    
+    const comments = this.props.commentList;
     return (
         <div>
             <List>
                 {comments && comments.map(comment => <Comment user={comment.user}
                      text={comment.text}
-                     id={comment.id}
-                     key={comment.id} 
+                     id={comment._id.$oid}
+                     key={comment._id.$oid} 
                      date={comment.date}
                      countLike={comment.countLike}/>)
         }
-
 
             </List>
             
@@ -75,4 +84,11 @@ class Comments extends React.Component {
   }
 }
 
-export default Comments;
+function getDataFromStore(store) {
+  return {
+    commentList: store.commentData.commentList || []
+  };
+}
+
+export default connect(getDataFromStore, { getCommentList})(Comments);
+
