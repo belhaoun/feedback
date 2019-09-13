@@ -41,7 +41,7 @@ class Comments extends React.Component {
 
   componentWillMount() {
     const { getCommentList } = this.props;
-    const idProduct = "5d7ac74f1922905f84efc129";
+    const idProduct = this.props.idProduct;
     getCommentList(idProduct);
   }
 

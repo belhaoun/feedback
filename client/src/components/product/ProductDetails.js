@@ -15,13 +15,14 @@ class ProductDetails extends React.Component {
   
   render() {
     const { product } = this.props;
+    const id = this.props.match.params.id;
     
     return (
       <div className="product-details">
           <h1 className="product-name">{product.name}</h1>
           <p>{product.description}</p>
           <h4>Comments : </h4>
-          <Comments  />
+          <Comments idProduct={id} />
       </div>
     );
   }
