@@ -45,7 +45,9 @@ def addProduct():
         product = request.json['product']
         _name = product['name']
         _description = product['description']
-        objectIdProduct = db.products.insert({'name': _name, 'description': _description })
+        _image = product['image']
+        print("-----------", _image)
+        objectIdProduct = db.products.insert({'name': _name, 'description': _description, 'image': _image })
         result = db.products.find_one({"_id": objectIdProduct})
         return dumps(result)
     except Exception, e:

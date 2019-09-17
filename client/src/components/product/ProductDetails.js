@@ -20,6 +20,7 @@ class ProductDetails extends React.Component {
     return (
       <div className="product-details">
           <h1 className="product-name">{product.name}</h1>
+          <img src="https://cdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s9-1.jpg" alt="Product image"></img>
           <p>{product.description}</p>
           <h4>Comments : </h4>
           <Comments idProduct={id} />

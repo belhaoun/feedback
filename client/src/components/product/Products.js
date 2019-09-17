@@ -19,12 +19,22 @@ class Products extends React.Component {
     description: "",
     open: false,
     searchText: "",
-    files: []
+    image: {}
   };
 
   handleChange(files){
+    const file = files[0];
+    const image = {
+      'lastModified'     : file.lastModified,
+      'lastModifiedDate' : file.lastModifiedDate,
+      'name'             : file.name,
+      'size'             : file.size,
+      'type'             : file.type
+   };  
+   console.log("-----------", file);
+   console.log("-------------", image);
     this.setState({
-      files: files
+      image: image
     });
   }
 
@@ -64,7 +74,7 @@ class Products extends React.Component {
     const product = {
       name: this.state.name,
       description: this.state.description,
-      files: this.state.files
+      image:  this.state.image
     };
     const { addNewProduct } = this.props;
     addNewProduct(product);
@@ -72,7 +82,7 @@ class Products extends React.Component {
     this.setState({
       name: "",
       description: "",
-      files: []
+      image: {}
     });
 
   }
