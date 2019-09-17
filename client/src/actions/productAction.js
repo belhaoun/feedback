@@ -18,6 +18,18 @@ export function getProductList() {
     }
 }
 
+export function searchProduct(text) {
+    return function (dispatch) {
+        return axios.post(`${API_URL}/searchproduct`,{text : text})
+            .then(response => {
+                dispatch({
+                    type: types.SEARCH_PRODUCT_LIST,
+                    payload : response.data
+                });
+            })   
+    }
+}
+
 export function getProduct(id) {
     return function (dispatch) {
         return axios.get(`${API_URL}/product/${id}`)

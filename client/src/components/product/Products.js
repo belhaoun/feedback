@@ -2,7 +2,7 @@ import React from 'react';
 import List from '@material-ui/core/List';
 import Product from './Product';
 import Button from '@material-ui/core/Button';
-import { getProductList, addNewProduct, deleteProduct } from '../../actions/productAction';
+import { getProductList, addNewProduct, deleteProduct, searchProduct } from '../../actions/productAction';
 import { connect } from 'react-redux';
 import TextField from '@material-ui/core/TextField';
 import Dialog from '@material-ui/core/Dialog';
@@ -10,18 +10,25 @@ import DialogActions from '@material-ui/core/DialogActions';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
-
+import SearchBar from 'material-ui-search-bar'
 
 class Products extends React.Component {
   state = {
     name: "",
     description: "",
-    open: false
+    open: false,
+    searchText : ""
   };
 
   updateInputValue = (evt) => {
     this.setState({
       [evt.target.id]: evt.target.value
+    });
+  }
+
+  updateInputSearchValue = (text) => {
+    this.setState({
+      searchText : text
     });
   }
 
@@ -37,6 +44,12 @@ class Products extends React.Component {
 
   handleClose = () => {
     this.setOpen(false);
+  }
+
+  searchProductList = () => {
+    const text = this.state.searchText;
+    const { searchProduct } = this.props;
+    searchProduct(text);
   }
 
   addProduct = () => {
@@ -63,6 +76,11 @@ class Products extends React.Component {
     const { deleteProduct, productList } = this.props;
     return (
       <div>
+        <SearchBar  
+          value={this.state.searchText}
+          onChange={this.updateInputSearchValue}
+          onRequestSearch={this.searchProductList}       
+        />
         <List>
           {productList.map(product => <Product key={product._id.$oid}
             id={product._id.$oid}
@@ -126,5 +144,5 @@ function getDataFromStore(store) {
 }
 
 
-export default connect(getDataFromStore, { getProductList, addNewProduct, deleteProduct })(Products);
+export default connect(getDataFromStore, { getProductList, addNewProduct, deleteProduct, searchProduct })(Products);
 

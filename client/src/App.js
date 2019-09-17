@@ -11,30 +11,33 @@ import Login from "./components/authentication/Login";
 import Products from "./components/product/Products";
 import ProductDetails from "./components/product/ProductDetails";
 import "./App.css";
+import MuiThemeProvider from 'material-ui/styles/MuiThemeProvider'
 
 
 class App extends Component {
   render() {
     return (
-      <Router history={history}>
-        <div>
-          <Navigation />
-          <div className="app-wrapper">
-            <div className="app-menu">
-              <Menu />
-            </div>
-            <div className="app-page">
-              <Switch>
-                <Route path="/" component={Home} exact />
-                <Route path="/login" component={Login} />
-                <Route path="/products" component={Products} />
-                <Route path="/product/:id" component={ProductDetails} />
-                <Route component={Error} />
-              </Switch>
+      <MuiThemeProvider>
+        <Router history={history}>
+          <div>
+            <Navigation />
+            <div className="app-wrapper">
+              <div className="app-menu">
+                <Menu />
+              </div>
+              <div className="app-page">
+                <Switch>
+                  <Route path="/" component={Home} exact />
+                  <Route path="/login" component={Login} />
+                  <Route path="/products" component={Products} />
+                  <Route path="/product/:id" component={ProductDetails} />
+                  <Route component={Error} />
+                </Switch>
+              </div>
             </div>
           </div>
-        </div>
-      </Router>
+        </Router>
+      </MuiThemeProvider>
     );
   }
 };
