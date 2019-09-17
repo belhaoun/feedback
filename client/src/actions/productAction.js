@@ -44,6 +44,7 @@ export function getProduct(id) {
 
 export function addNewProduct(product) {
     return function (dispatch) {
+        console.log("----------", product);
         return axios.post(`${API_URL}/product`,{product : product})
             .then(response => {
                 dispatch({

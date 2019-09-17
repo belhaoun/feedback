@@ -11,14 +11,22 @@ import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import SearchBar from 'material-ui-search-bar'
+import { DropzoneArea } from 'material-ui-dropzone'
 
 class Products extends React.Component {
   state = {
     name: "",
     description: "",
     open: false,
-    searchText : ""
+    searchText: "",
+    files: []
   };
+
+  handleChange(files){
+    this.setState({
+      files: files
+    });
+  }
 
   updateInputValue = (evt) => {
     this.setState({
@@ -28,7 +36,7 @@ class Products extends React.Component {
 
   updateInputSearchValue = (text) => {
     this.setState({
-      searchText : text
+      searchText: text
     });
   }
 
@@ -55,14 +63,16 @@ class Products extends React.Component {
   addProduct = () => {
     const product = {
       name: this.state.name,
-      description: this.state.description
+      description: this.state.description,
+      files: this.state.files
     };
     const { addNewProduct } = this.props;
     addNewProduct(product);
     this.handleClose();
     this.setState({
       name: "",
-      description: ""
+      description: "",
+      files: []
     });
 
   }
@@ -75,11 +85,12 @@ class Products extends React.Component {
   render() {
     const { deleteProduct, productList } = this.props;
     return (
+
       <div>
-        <SearchBar  
+        <SearchBar
           value={this.state.searchText}
           onChange={this.updateInputSearchValue}
-          onRequestSearch={this.searchProductList}       
+          onRequestSearch={this.searchProductList}
         />
         <List>
           {productList.map(product => <Product key={product._id.$oid}
@@ -121,12 +132,15 @@ class Products extends React.Component {
               onChange={this.updateInputValue}
               fullWidth
             />
+            <DropzoneArea
+              onChange={this.handleChange.bind(this)}
+            />
           </DialogContent>
           <DialogActions>
             <Button onClick={this.handleClose} color="primary">
               Cancel
             </Button>
-            {this.state.name && this.state.description && <Button onClick={this.addProduct} color="primary">
+            {this.state.name && this.state.description && <Button onClick={this.addProduct.bind(this)} color="primary">
               Save
             </Button>}
           </DialogActions>

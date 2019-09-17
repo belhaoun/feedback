@@ -5,6 +5,7 @@ from bson.json_util import dumps
 import json
 from flask_cors import CORS
 from bson.objectid import ObjectId
+import re
 
 client = MongoClient('localhost:27017')
 db = client.local
@@ -16,6 +17,16 @@ CORS(app)
 def products():
     try:
         products = db['products'].find()
+        return dumps(products)
+    except Exception, e:
+        return dumps({'error' : str(e)})
+
+@app.route("/searchproduct", methods = ['POST'])
+def searchProduct():
+    try:
+        text = request.json['text']
+        rgx = re.compile('.*'+text+'.*', re.IGNORECASE) 
+        products = db.products.find({"name": rgx})
         return dumps(products)
     except Exception, e:
         return dumps({'error' : str(e)})
