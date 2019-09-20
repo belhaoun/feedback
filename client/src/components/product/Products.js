@@ -22,17 +22,17 @@ class Products extends React.Component {
     image: {}
   };
 
-  handleChange(files){
+  handleChange(files) {
     const file = files[0];
     const image = {
-      'lastModified'     : file.lastModified,
-      'lastModifiedDate' : file.lastModifiedDate,
-      'name'             : file.name,
-      'size'             : file.size,
-      'type'             : file.type
-   };  
-   console.log("-----------", file);
-   console.log("-------------", image);
+      'lastModified': file.lastModified,
+      'lastModifiedDate': file.lastModifiedDate,
+      'name': file.name,
+      'size': file.size,
+      'type': file.type
+    };
+    console.log("-----------", file);
+    console.log("-------------", image);
     this.setState({
       image: image
     });
@@ -74,7 +74,7 @@ class Products extends React.Component {
     const product = {
       name: this.state.name,
       description: this.state.description,
-      image:  this.state.image
+      image: this.state.image
     };
     const { addNewProduct } = this.props;
     addNewProduct(product);
@@ -97,11 +97,13 @@ class Products extends React.Component {
     return (
 
       <div>
-        <SearchBar
-          value={this.state.searchText}
-          onChange={this.updateInputSearchValue}
-          onRequestSearch={this.searchProductList}
-        />
+        <div className='products-search'>
+          <SearchBar
+            value={this.state.searchText}
+            onChange={this.updateInputSearchValue}
+            onRequestSearch={this.searchProductList}
+          />
+        </div>
         <List>
           {productList.map(product => <Product key={product._id.$oid}
             id={product._id.$oid}
