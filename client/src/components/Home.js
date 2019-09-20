@@ -1,11 +1,39 @@
 import React from 'react';
+import { connect } from 'react-redux';
 
-function Home(props) {
+class Home extends React.Component {
+  state = {};
 
-  return (
-      <div>
-        <p>je suis dans Home</p>
-      </div>
-  );
+  render() {
+    const { user } = this.props;
+    return (
+      <p>Welcome <b>{user.firstName} {user.lastName}</b></p>
+    );
+  }
 }
-export default Home;
+
+
+function mapStoreToProps(store) {
+  const user = store.auth.user || {};
+ 
+  return { user: user };
+}
+
+export default connect(mapStoreToProps, {})(Home);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
