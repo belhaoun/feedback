@@ -34,15 +34,10 @@ def searchProduct():
 @app.route("/signin", methods = ['POST'])
 def signIn():
     try:
-        print("------------debut-----------")
         user = request.json['user']
-        print("------user-----", user)
         email = user['email']
-        print("------------email-------", email)
         password = user['password']
-        print("------------password-------", password)
         userBD = db.users.find_one({'email' : email })
-        print("----------------userBD------------", userBD)
         if userBD :
             if password == userBD['password'] :
                 return dumps(userBD)
@@ -70,7 +65,6 @@ def addProduct():
         _name = product['name']
         _description = product['description']
         _image = product['image']
-        print("-----------", _image)
         objectIdProduct = db.products.insert({'name': _name, 'description': _description, 'image': _image })
         result = db.products.find_one({"_id": objectIdProduct})
         return dumps(result)

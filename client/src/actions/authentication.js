@@ -15,11 +15,13 @@ export function signIn(user) {
         });
         history.push('/');
       })
-      .catch(() =>
+      .catch(response => {
+        console.log("----response", response);
         dispatch({
-          type: types.AUTH_ERROR
-        }
-      ));
+          type: types.AUTH_ERROR,
+          payload: response.data
+        });
+      });
   }
 }
 

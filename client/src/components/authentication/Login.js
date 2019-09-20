@@ -1,11 +1,8 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import FormControl from '@material-ui/core/FormControl';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Checkbox from '@material-ui/core/Checkbox';
 import Input from '@material-ui/core/Input';
 import InputLabel from '@material-ui/core/InputLabel';
 import LockIcon from '@material-ui/icons/LockOutlined';
@@ -13,6 +10,7 @@ import Paper from '@material-ui/core/Paper';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { connect } from 'react-redux';
+import './Login.css';
 
 import { signIn } from '../../actions/authentication';
 
@@ -85,7 +83,7 @@ class Login extends Component {
             </Typography>
             <form className={classes.form}
               onSubmit={this.onSubmit}>
-              <FormControl margin="normal"  fullWidth>
+              <FormControl margin="normal" fullWidth>
                 <InputLabel htmlFor="email">Email Address</InputLabel>
                 <Input id="email" name="email" autoComplete="email" autoFocus
                   onChange={this.onChange} />
@@ -109,6 +107,7 @@ class Login extends Component {
               >
                 Sign in
             </Button>
+            <p className="login-error">{this.props.error}</p>
             </form>
           </Paper>
         </main>
@@ -120,8 +119,10 @@ class Login extends Component {
 
 }
 
-function mapStateToProps(state) {
-  return {};
+function mapStoreToProps(store) {
+  const error = store.auth.error;
+
+  return { error: error };
 }
 
-export default connect(mapStateToProps, { signIn })(withStyles(styles)(Login));
+export default connect(mapStoreToProps, { signIn })(withStyles(styles)(Login));
