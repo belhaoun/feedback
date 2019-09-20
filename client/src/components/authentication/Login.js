@@ -57,16 +57,16 @@ class Login extends Component {
       password: ''
     };
     this.onChange = this.onChange.bind(this);
-    this.onSubmit = this.onSubmit.bind(this);
+    this.onSignIn = this.onSignIn.bind(this);
   }
 
   onChange(e) {
     this.setState({ [e.target.name]: e.target.value });
   }
 
-  onSubmit(e) {
-    e.preventDefault();
-    this.props.signIn(this.state);
+  onSignIn() {
+    const user = this.state;
+    this.props.signIn(user);
   }
 
   render() {
@@ -82,13 +82,13 @@ class Login extends Component {
             </Avatar>
             <Typography component="h1" variant="h5">
               Sign in
-          </Typography>
+            </Typography>
             <form className={classes.form}
-                  onSubmit={this.onSubmit}>
-              <FormControl margin="normal" required fullWidth>
+              onSubmit={this.onSubmit}>
+              <FormControl margin="normal"  fullWidth>
                 <InputLabel htmlFor="email">Email Address</InputLabel>
-                <Input id="email" name="email" autoComplete="email" autoFocus 
-                       onChange={this.onChange}/>
+                <Input id="email" name="email" autoComplete="email" autoFocus
+                  onChange={this.onChange} />
               </FormControl>
               <FormControl margin="normal" required fullWidth>
                 <InputLabel htmlFor="password">Password</InputLabel>
@@ -100,16 +100,12 @@ class Login extends Component {
                   onChange={this.onChange}
                 />
               </FormControl>
-              <FormControlLabel
-                control={<Checkbox value="remember" color="primary" />}
-                label="Remember me"
-              />
               <Button
-                type="submit"
                 fullWidth
                 variant="contained"
                 color="primary"
                 className={classes.submit}
+                onClick={this.onSignIn}
               >
                 Sign in
             </Button>
@@ -117,20 +113,15 @@ class Login extends Component {
           </Paper>
         </main>
       </React.Fragment>
-		);
+    );
 
 
   }
 
 }
 
-Login.propTypes = {
-  classes: PropTypes.object.isRequired,
-  signIn: PropTypes.func.isRequired
-};
-
 function mapStateToProps(state) {
-  return { };
+  return {};
 }
 
-export default connect(mapStateToProps , { signIn })( withStyles(styles)(Login));
+export default connect(mapStateToProps, { signIn })(withStyles(styles)(Login));

@@ -31,6 +31,30 @@ def searchProduct():
     except Exception, e:
         return dumps({'error' : str(e)})
 
+@app.route("/signin", methods = ['POST'])
+def signIn():
+    try:
+        print("------------debut-----------")
+        user = request.json['user']
+        print("------user-----", user)
+        email = user['email']
+        print("------------email-------", email)
+        password = user['password']
+        print("------------password-------", password)
+        userBD = db.users.find_one({'email' : email })
+        print("----------------userBD------------", userBD)
+        if userBD :
+            if password == userBD['password'] :
+                return dumps(userBD)
+            else : 
+                error = "error password !!"
+                return dumps({ "error": error }), 401
+        else :
+            error = "user not found !!"
+            return dumps({ "error": error }), 401
+    except Exception, e:
+        return dumps({'error' : str(e)})
+
 @app.route("/product/<id>", methods = ['GET'])
 def getProduct(id):
     try:
