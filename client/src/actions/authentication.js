@@ -9,6 +9,7 @@ export function signIn(user) {
     return axios.post(`${API_URL}/signin`, {user : user})
       .then(response => {
         const userData = response.data;
+        localStorage.setItem("user", JSON.stringify(userData));
         dispatch({
           type: types.AUTH_USER,
           payload: userData
@@ -16,7 +17,6 @@ export function signIn(user) {
         history.push('/');
       })
       .catch(response => {
-        console.log("----response", response);
         dispatch({
           type: types.AUTH_ERROR,
           payload: response.data
