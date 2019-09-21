@@ -1,6 +1,7 @@
 export const AUTH_USER = 'AUTH_USER';
 export const UNAUTH_USER = 'UNAUTH_USER';
 export const AUTH_ERROR = 'AUTH_ERROR';
+export const AUTH_SIGNUP ='AUTH_SIGNUP';
 
 export const GET_PRODUCT_LIST = 'GET_PRODUCT_LIST';
 export const ADD_NEW_PRODUCT = 'ADD_NEW_PRODUCT';
@@ -12,3 +13,4 @@ export const ADD_NEW_COMMENT = 'ADD_NEW_COMMENT';
 
 
 export const SEARCH_PRODUCT_LIST = 'SEARCH_PRODUCT_LIST';
+

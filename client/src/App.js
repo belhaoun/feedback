@@ -12,6 +12,7 @@ import Products from "./components/product/Products";
 import ProductDetails from "./components/product/ProductDetails";
 import "./App.css";
 import MuiThemeProvider from 'material-ui/styles/MuiThemeProvider'
+import SignUp from './components/authentication/SignUp';
 
 
 class App extends Component {
@@ -29,6 +30,7 @@ class App extends Component {
                 <Switch>
                   <Route path="/" component={Home} exact />
                   <Route path="/login" component={Login} />
+                  <Route path="/signup" component={SignUp} />
                   <Route path="/products" component={Products} />
                   <Route path="/product/:id" component={ProductDetails} />
                   <Route component={Error} />

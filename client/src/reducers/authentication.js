@@ -1,12 +1,15 @@
 import {
   AUTH_USER,
   UNAUTH_USER,
-  AUTH_ERROR
+  AUTH_ERROR,
+  AUTH_SIGNUP
 } from '../constants/ActionTypes';
 
 export default function (state = {}, action) {
   switch (action.type) {
     case AUTH_USER:
+      return { ...state, authenticated: true, user: action.payload, error: null};
+    case AUTH_SIGNUP:
       return { ...state, authenticated: true, user: action.payload, error: null};
     case UNAUTH_USER:
       return { ...state, authenticated: false, user: null, error: null };

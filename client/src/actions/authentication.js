@@ -25,6 +25,28 @@ export function signIn(user) {
   }
 }
 
+export function signUp(user) {
+  return function (dispatch) {
+    return axios.post(`${API_URL}/signup`, {user : user})
+      .then(response => {
+        const userData = response.data;
+        localStorage.setItem("user", JSON.stringify(userData));
+        dispatch({
+          type: types.AUTH_SIGNUP,
+          payload: userData
+        });
+        history.push('/');
+      })
+      .catch(response => {
+        dispatch({
+          type: types.AUTH_ERROR,
+          payload: response.data
+        });
+      });
+  }
+}
+
+
 export function signout() {
   return function (dispatch) {
     localStorage.removeItem('user');

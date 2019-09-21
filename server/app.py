@@ -50,6 +50,21 @@ def signIn():
     except Exception, e:
         return dumps({'error' : str(e)})
 
+
+@app.route("/signup", methods = ['POST'])
+def signUp():
+    try:
+        user = request.json['user']
+        lastName = user['lastName']
+        firstName = user['firstName']
+        email = user['email']
+        password = user['password']
+        objectIdUser = db.users.insert({'lastName': lastName, 'firstName': firstName, 'email': email, 'password': password})
+        userData = db.users.find_one({"_id": objectIdUser})
+        return dumps(userData)
+    except Exception, e:
+        return dumps({'error' : str(e)})
+
 @app.route("/product/<id>", methods = ['GET'])
 def getProduct(id):
     try:

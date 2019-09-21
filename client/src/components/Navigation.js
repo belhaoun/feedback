@@ -20,6 +20,8 @@ const styles = theme => ({
 });
 
 const MyLink = props => <Link to="/login" {...props} />
+const LinkSignUp = props => <Link to="/signup" {...props} />
+
 
 class PrimarySearchAppBar extends React.Component {
   state = { };
@@ -38,6 +40,11 @@ class PrimarySearchAppBar extends React.Component {
           {!authenticated && 
             <Button color="primary" variant="outlined" component={MyLink}>
               Login
+            </Button>
+          }
+           {!authenticated && 
+            <Button color="primary" variant="outlined" component={LinkSignUp}>
+              Sign up
             </Button>
           }
           {authenticated && <Button color="primary" variant="outlined" onClick={signout}>
