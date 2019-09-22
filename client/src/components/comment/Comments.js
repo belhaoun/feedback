@@ -14,13 +14,21 @@ class Comments extends React.Component {
   };
 
   addComment = () => {
+    if(!this.props.authenticated) {
+      return;
+    }
     if(this.state.inputValue === "") {
       return;
     }
     const idProduct = this.props.idProduct;
+    const idUser = this.props.user._id.$oid;
+    const fullName = this.props.user.firstName + ' ' + this.props.user.lastName;
     const comment = {
       idProduct : idProduct,
-      text : this.state.inputValue
+      idUser : idUser,
+      text : this.state.inputValue,
+      nameUser : fullName,
+      creationDate : new Date()
     };
  
     const { addNewComment } = this.props;
@@ -49,11 +57,13 @@ class Comments extends React.Component {
     return (
         <div>
             <List>
-                {comments && comments.map(comment => <Comment user={comment.user}
+                {comments && comments.map(comment => <Comment 
+                     nameUser={comment.nameUser}
                      text={comment.text}
                      id={comment._id.$oid}
                      key={comment._id.$oid} 
-                     date={comment.date}
+                     creationDate={comment.creationDate}
+                     idUser={comment.idUser}
                      countLike={comment.countLike}/>)
         }
 
@@ -84,7 +94,9 @@ class Comments extends React.Component {
 
 function getDataFromStore(store) {
   return {
-    commentList: store.commentData.commentList || []
+    commentList: store.commentData.commentList || [],
+    user: store.auth.user,
+    authenticated: store.auth.authenticated
   };
 }
 

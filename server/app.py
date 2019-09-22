@@ -116,7 +116,11 @@ def addComment():
         comment = request.json['comment']
         _idProduct = comment['idProduct']
         _text = comment['text']
-        objectIdComment = db.comments.insert({'idProduct': _idProduct, 'text': _text })
+        idUser = comment['idUser']
+        nameUser = comment['nameUser']
+        countLike = 0
+        creationDate = comment['creationDate']
+        objectIdComment = db.comments.insert({'idProduct': _idProduct, 'text': _text, 'idUser': idUser, 'nameUser': nameUser, 'creationDate': creationDate, 'countLike': countLike})
         result = db.comments.find_one({"_id": objectIdComment})
         return dumps(result)
     except Exception, e:
