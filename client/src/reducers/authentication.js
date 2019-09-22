@@ -6,7 +6,13 @@ import {
   AUTH_SIGNUP_ERROR
 } from '../constants/ActionTypes';
 
-export default function (state = {}, action) {
+const defaultState = {};
+const user = localStorage.getItem("user");
+if (user) {
+  defaultState.user = JSON.parse(user);
+  defaultState.authenticated = true;
+} 
+export default function (state = defaultState, action) {
   switch (action.type) {
     case AUTH_USER:
       return { ...state, authenticated: true, user: action.payload, error: null};
