@@ -59,6 +59,10 @@ def signUp():
         firstName = user['firstName']
         email = user['email']
         password = user['password']
+        userEmail = db.users.find_one({'email' : email })
+        if userEmail :
+            error = "This email is already taken !!"
+            return dumps({ "error": error }), 401
         objectIdUser = db.users.insert({'lastName': lastName, 'firstName': firstName, 'email': email, 'password': password})
         userData = db.users.find_one({"_id": objectIdUser})
         return dumps(userData)

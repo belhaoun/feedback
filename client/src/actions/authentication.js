@@ -39,7 +39,7 @@ export function signUp(user) {
       })
       .catch(response => {
         dispatch({
-          type: types.AUTH_ERROR,
+          type: types.AUTH_SIGNUP_ERROR,
           payload: response.data
         });
       });

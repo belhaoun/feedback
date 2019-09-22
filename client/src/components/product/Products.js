@@ -104,14 +104,16 @@ class Products extends React.Component {
             onRequestSearch={this.searchProductList}
           />
         </div>
-        <List>
-          {productList.map(product => <Product key={product._id.$oid}
-            id={product._id.$oid}
-            name={product.name}
-            description={product.description}
-            deleteProductAction={deleteProduct} />)
-          }
-        </List>
+
+        <div className='products-container'>
+            {productList.map(product => <Product key={product._id.$oid}
+              id={product._id.$oid}
+              name={product.name}
+              description={product.description}
+              deleteProductAction={deleteProduct} />)
+            }
+        </div>
+
         <Button variant="contained"
           color="primary"
           onClick={this.handleClickOpen}>
@@ -158,7 +160,6 @@ class Products extends React.Component {
           </DialogActions>
         </Dialog>
       </div>
-
     );
   }
 }

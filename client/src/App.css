@@ -12,3 +12,7 @@
   width: calc(100% - 220px);
   overflow: hidden;
 }
+
+body {
+  background-color: lightgray;
+}

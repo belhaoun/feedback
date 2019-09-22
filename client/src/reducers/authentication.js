@@ -2,7 +2,8 @@ import {
   AUTH_USER,
   UNAUTH_USER,
   AUTH_ERROR,
-  AUTH_SIGNUP
+  AUTH_SIGNUP,
+  AUTH_SIGNUP_ERROR
 } from '../constants/ActionTypes';
 
 export default function (state = {}, action) {
@@ -15,6 +16,8 @@ export default function (state = {}, action) {
       return { ...state, authenticated: false, user: null, error: null };
     case AUTH_ERROR:
       return { ...state, authenticated: false, user: null, error: "Error authenticated"};
+    case AUTH_SIGNUP_ERROR:
+      return { ...state, authenticated: false, user: null, error: "Error Sign Up"};
   }
 
   return state;
