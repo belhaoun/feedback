@@ -23,19 +23,14 @@ class Products extends React.Component {
   };
 
   handleChange(files) {
-    const file = files[0];
-    const image = {
-      'lastModified': file.lastModified,
-      'lastModifiedDate': file.lastModifiedDate,
-      'name': file.name,
-      'size': file.size,
-      'type': file.type
-    };
-    console.log("-----------", file);
-    console.log("-------------", image);
-    this.setState({
-      image: image
-    });
+    const image = files[0];
+    let reader = new FileReader();
+    reader.readAsDataURL(image);
+    reader.onload = (e) => {
+      this.setState({
+        image: e.target.result
+      });
+    }
   }
 
   updateInputValue = (evt) => {
@@ -109,6 +104,7 @@ class Products extends React.Component {
             {productList.map(product => <Product key={product._id.$oid}
               id={product._id.$oid}
               name={product.name}
+              image={product.image}
               description={product.description}
               deleteProductAction={deleteProduct} />)
             }

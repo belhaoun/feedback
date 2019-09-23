@@ -50,6 +50,7 @@ class Product extends React.Component {
     const id = this.props.id;
     const description = this.props.description;
     const name = this.props.name;
+    const image = this.props.image;
     return (
       <Card className={classes.card}>
         <CardActionArea onClick={this.openProduct}>
@@ -57,7 +58,7 @@ class Product extends React.Component {
             component="img"
             alt="Contemplative Reptile"
             height="140"
-            src="https://cdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s9-1.jpg"
+            src={image}
             title="Contemplative Reptile"
           />
           <CardContent>
