@@ -1,4 +1,11 @@
+.comment-wrapper{
+    display: flex;
+
+    
+}
+
 .comment-item {
+    width: calc(100% - 90px);
     font-style: italic;
     border: solid 1px;
     background-color: aliceblue;
@@ -7,6 +14,27 @@
     border-radius: 5px;
     position: relative;
 } 
+
+.comment-like-icon-container {
+    margin-left: 10px;
+    width: 80px;
+    border: solid 1px;
+    background-color: aliceblue;
+    border-radius: 5px;
+    position: relative;
+    margin-bottom: 6px;
+    position: relative;
+}
+
+.comment-like-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+
 .comment-like {
     font-size: 12px;
     position: absolute;
