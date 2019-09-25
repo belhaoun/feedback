@@ -16,4 +16,5 @@ export FLASK_ENV=development
 ## run the flask app
 - FLASK_APP=app.py flask run
 
+#make sure to install python and pip, here is a link that might help : 
 https://pip.pypa.io/en/stable/installing/
