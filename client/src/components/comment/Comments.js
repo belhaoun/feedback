@@ -28,7 +28,8 @@ class Comments extends React.Component {
       idUser : idUser,
       text : this.state.inputValue,
       nameUser : fullName,
-      creationDate : new Date()
+      creationDate : new Date(),
+      likeUsers: []
     };
  
     const { addNewComment } = this.props;
@@ -64,7 +65,7 @@ class Comments extends React.Component {
                      key={comment._id.$oid} 
                      creationDate={comment.creationDate}
                      idUser={comment.idUser}
-                     countLike={comment.countLike}/>)
+                     countLike={comment.likeUsers ? comment.likeUsers.length: 0}/>)
         }
 
             </List>

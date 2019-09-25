@@ -1,6 +1,7 @@
 .app-wrapper {
   width: 100%;
   overflow: hidden;
+  height: 100%;
 }
 
 .app-menu {
@@ -15,4 +16,29 @@
 
 body {
   background-color: lightgray;
+  background-image: url('https://www.gstatic.com/chat/hangouts/bg/bbafcf27dfe823a255e7fa549b5b6ba5-Matiash-01.jpg');
+  
+}
+
+.menu {
+  background-color: white;
+  border-radius: 5px;
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.home {
+  background-color: white;
+  border-radius: 5px;
+  margin-top: 10px;
+  margin-right: 10px;
+  padding: 5px;
+}
+
+.home-welcome-text {
+  padding: 10px;
+}
+
+.navigation-login-button {
+  margin-right: 5px;
 }

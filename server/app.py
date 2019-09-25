@@ -118,10 +118,43 @@ def addComment():
         _text = comment['text']
         idUser = comment['idUser']
         nameUser = comment['nameUser']
-        countLike = 0
+        likeUsers = comment['likeUsers']
         creationDate = comment['creationDate']
-        objectIdComment = db.comments.insert({'idProduct': _idProduct, 'text': _text, 'idUser': idUser, 'nameUser': nameUser, 'creationDate': creationDate, 'countLike': countLike})
+        objectIdComment = db.comments.insert({'idProduct': _idProduct, 'text': _text, 'idUser': idUser, 'nameUser': nameUser, 'creationDate': creationDate, 'likeUsers': likeUsers})
         result = db.comments.find_one({"_id": objectIdComment})
         return dumps(result)
     except Exception, e:
         return dumps({'error' : str(e)})
+
+@app.route("/likecomment", methods = ['POST'])
+def likeComment():
+    try:
+        data = request.json['data']
+        idComment = data['id']
+        idUser = data['idUser']
+
+        comment = db.comments.find_one({"_id": ObjectId(idComment)})
+        print('je suis ici 1', comment)
+        likeUsers = comment['likeUsers']
+        print('je suis ici 2')
+
+        # update list user who liked comment
+
+        if idUser not in likeUsers:
+          likeUsers.append(idUser)
+        else :
+          error = "User already liked comment"
+          return dumps({ "error": error }), 401
+        print('je suis ici 3')
+
+        comment['likeUsers'] = likeUsers
+        print('je suis ici 4')
+        # Update comment in Data Base
+        newvalues = { "$set": comment }
+        db.comments.update_one({"_id": ObjectId(idComment)}, newvalues)
+        print('je suis ici 5')
+
+        return dumps(comment)
+    except Exception, e:
+        return dumps({'error' : str(e)})
+

@@ -24,7 +24,7 @@ class ProductDetails extends React.Component {
           <h1 className="product-details-name">{product.name}</h1>
           <p className='product-details-description'>{product.description}</p>
         </div>
-          <img className="product-details-image" src={product.image} alt="Product image"></img>
+        <img className="product-details-image" src={product.image} alt="Product image"></img>
       </div>
           <h4>Comments : </h4>
           <Comments idProduct={id} />

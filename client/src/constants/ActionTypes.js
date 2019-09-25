@@ -12,7 +12,7 @@ export const GET_PRODUCT = 'GET_PRODUCT';
 
 export const GET_COMMENT_LIST = 'GET_COMMENT_LIST';
 export const ADD_NEW_COMMENT = 'ADD_NEW_COMMENT';
-
+export const LIKE_COMMENT = 'LIKE_COMMENT';
 
 export const SEARCH_PRODUCT_LIST = 'SEARCH_PRODUCT_LIST';
 

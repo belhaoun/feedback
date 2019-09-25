@@ -32,6 +32,16 @@
     left: 50%;
     transform: translate(-50%, -50%);
     cursor: pointer;
+    color: #2196f3;
+}
+
+.comment-like-icon:hover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  color: #0d47a1;
 }
 
 

@@ -25,3 +25,16 @@ export function addNewComment(comment) {
             })   
     }
 }
+
+export function likeComment(data) {
+  return function (dispatch) {
+      return axios.post(`${API_URL}/likecomment`,{ data : data })
+          .then(response => {
+            dispatch({
+              type : types.LIKE_COMMENT,
+              payload : response.data
+            })
+          })   
+  }
+}
+
