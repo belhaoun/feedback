@@ -23,7 +23,7 @@
     "redux": "^4.0.4",
     "redux-thunk": "^2.3.0",
     "soundfont-player": "^0.11.0",
-    "vexflow": "^1.2.87"
+    "vexflow": "^1.2.93"
   },
   "scripts": {
     "start": "react-scripts start",
